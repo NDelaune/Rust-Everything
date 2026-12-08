@@ -1,0 +1,60 @@
+name: Windows and macOS verification
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.x'
+          cache: false
+      - name: Set up Windows C and C++ compilers
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $bin = 'C:\msys64\ucrt64\bin'
+          if (-not (Test-Path (Join-Path $bin 'g++.exe'))) {
+            & 'C:\msys64\usr\bin\bash.exe' -lc 'pacman --noconfirm -S --needed mingw-w64-ucrt-x86_64-gcc'
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          if (-not (Test-Path (Join-Path $bin 'gcc.exe')) -or -not (Test-Path (Join-Path $bin 'g++.exe'))) {
+            throw 'The UCRT64 C and C++ compilers were not installed.'
+          }
+          $bin | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          'CC=gcc' | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          'CXX=g++' | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Set up Rust
+        run: |
+          rustup toolchain install 1.91.1 --profile minimal
+          rustup override set 1.91.1
+          rustc --version
+      - name: Run the full suite without skips
+        run: python -c "import sys, unittest; result = unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover('tests')); print('Skipped tests:', result.skipped); sys.exit(0 if result.wasSuccessful() and not result.skipped else 1)"
+      - name: Verify the file-size boundary
+        run: python benchmarks/size_limit.py --repeat 1
