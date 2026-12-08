@@ -6,6 +6,18 @@ Formerly Rust Maker. `rust_everything.py` is the new command; existing `rust_mak
 
 **Measured limit:** all seven adapters converted a synthetic **256 KiB** input and produced Rust that compiled and printed the expected result. The CLI rejected one byte over that cap. See the [benchmark, timings, and limitations](docs/SIZE_BENCHMARK.md).
 
+## Open the dashboard
+
+From a downloaded or cloned copy of the latest source, double-click **Start Dashboard.cmd** on Windows or run this in PowerShell or a terminal:
+
+```sh
+python dashboard.py --open
+```
+
+Use `py` on Windows or `python3` on macOS/Linux if that's your Python 3.11+ command. The terminal prints the local address (normally **http://127.0.0.1:8765/**). Keep that terminal open while you use the dashboard; press Ctrl+C to stop it. If the port is in use, pass `--port 8766`.
+
+The home page opens a separate workspace for each language: Python, JavaScript, TypeScript, Java, C, C++, and Go. Paste code, open a UTF-8 file up to 256 KiB, or load a sample. **Convert to Rust** shows the result alongside the input. You can copy or download Rust, or download a JSON rewrite report. The dashboard only listens on your computer, doesn't save editor text or send it to a model, and doesn't compile or run either language. It supports the same language subsets as the terminal converter.
+
 ## Try passing an array or check what needs a rewrite
 
 In PowerShell, from the unzipped Rust-Everything folder:
