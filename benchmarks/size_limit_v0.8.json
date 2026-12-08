@@ -1,0 +1,97 @@
+{
+  "project_version": "0.8",
+  "size_limit_bytes": 262144,
+  "measurement": "Median wall-clock CLI conversion, including startup and writing Rust. Compilation is separate.",
+  "translation_runs_per_language": 3,
+  "environment": {
+    "os": "Linux",
+    "architecture": "x86_64",
+    "python": "3.12.16",
+    "rustc": "rustc 1.91.1 (ed61e7d7e 2025-11-07)"
+  },
+  "fixtures": [
+    {
+      "language": "Python",
+      "accepted_input_bytes": 262144,
+      "source_lines": 4856,
+      "substantive_assignment_statements": 4853,
+      "generated_rust_bytes": 519520,
+      "median_translation_seconds": 0.179,
+      "rust_compile_seconds": 0.782,
+      "expected_and_observed_sum": 24258,
+      "first_rejected_byte_count_verified": 262145
+    },
+    {
+      "language": "JavaScript",
+      "accepted_input_bytes": 262144,
+      "source_lines": 4767,
+      "substantive_assignment_statements": 4764,
+      "generated_rust_bytes": 339185,
+      "median_translation_seconds": 0.174,
+      "rust_compile_seconds": 0.221,
+      "expected_and_observed_sum": 23811,
+      "first_rejected_byte_count_verified": 262145
+    },
+    {
+      "language": "TypeScript",
+      "accepted_input_bytes": 262144,
+      "source_lines": 4767,
+      "substantive_assignment_statements": 4764,
+      "generated_rust_bytes": 339185,
+      "median_translation_seconds": 0.166,
+      "rust_compile_seconds": 0.206,
+      "expected_and_observed_sum": 23811,
+      "first_rejected_byte_count_verified": 262145
+    },
+    {
+      "language": "Java",
+      "accepted_input_bytes": 262144,
+      "source_lines": 4447,
+      "substantive_assignment_statements": 4440,
+      "generated_rust_bytes": 359889,
+      "median_translation_seconds": 0.181,
+      "rust_compile_seconds": 0.167,
+      "expected_and_observed_sum": 22191,
+      "first_rejected_byte_count_verified": 262145
+    },
+    {
+      "language": "C",
+      "accepted_input_bytes": 262144,
+      "source_lines": 4447,
+      "substantive_assignment_statements": 4440,
+      "generated_rust_bytes": 475341,
+      "median_translation_seconds": 0.151,
+      "rust_compile_seconds": 0.497,
+      "expected_and_observed_sum": 22191,
+      "first_rejected_byte_count_verified": 262145
+    },
+    {
+      "language": "C++",
+      "accepted_input_bytes": 262144,
+      "source_lines": 4446,
+      "substantive_assignment_statements": 4440,
+      "generated_rust_bytes": 475426,
+      "median_translation_seconds": 0.162,
+      "rust_compile_seconds": 0.501,
+      "expected_and_observed_sum": 22191,
+      "first_rejected_byte_count_verified": 262145
+    },
+    {
+      "language": "Go",
+      "accepted_input_bytes": 262144,
+      "source_lines": 4524,
+      "substantive_assignment_statements": 4517,
+      "generated_rust_bytes": 366126,
+      "median_translation_seconds": 0.165,
+      "rust_compile_seconds": 0.173,
+      "expected_and_observed_sum": 22581,
+      "first_rejected_byte_count_verified": 262145
+    }
+  ],
+  "shape_limit_example": {
+    "language": "Python",
+    "source_bytes": 509,
+    "nested_parentheses_pairs_inside_print": 250,
+    "diagnostic": "1:206: too many nested parentheses"
+  }
+}
