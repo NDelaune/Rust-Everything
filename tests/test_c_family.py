@@ -1,4 +1,5 @@
 """Compare Rust Everything's common C/C++ subset with the two native languages."""
+import os
 import shutil
 import subprocess
 import sys
@@ -9,7 +10,9 @@ from pathlib import Path
 from rust_everything import TranslationError, translate
 
 ROOT = Path(__file__).resolve().parents[1]
-CC, CXX, RUSTC = shutil.which("cc"), shutil.which("c++"), shutil.which("rustc")
+CC = shutil.which(os.environ.get("CC", "cc")) or shutil.which("gcc")
+CXX = shutil.which(os.environ.get("CXX", "c++")) or shutil.which("g++")
+RUSTC = shutil.which("rustc")
 
 
 def cli(*args):

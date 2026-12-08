@@ -91,7 +91,11 @@ class TypeAndCollectionChecks(unittest.TestCase):
 @unittest.skipUnless(RUSTC, "rustc is required")
 class BehaviorChecks(unittest.TestCase):
     def compare(self, text, filename, runtime, flags=(), native_compiler=False):
-        binary = shutil.which(runtime)
+        if native_compiler:
+            override = os.environ.get("CC" if runtime == "cc" else "CXX", runtime)
+            binary = shutil.which(override) or shutil.which("gcc" if runtime == "cc" else "g++")
+        else:
+            binary = shutil.which(runtime)
         if not binary:
             self.skipTest(f"{runtime} is not on PATH")
         with tempfile.TemporaryDirectory() as d:
