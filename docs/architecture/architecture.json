@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Rust-Everything | How the system works",
+    "subtitle": "Source snapshot 2df37e4 | Select a component for source references",
+    "locale": "en",
+    "output": "architecture.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "ui",
+      "type": "frontend",
+      "label": "CLI and dashboard",
+      "sublabel": "Source file or text",
+      "explanation": "rust_everything.py and dashboard.py expose bounded source translation."
+    },
+    {
+      "id": "front",
+      "type": "backend",
+      "label": "Language frontends",
+      "sublabel": "Seven language subsets",
+      "explanation": "rustmaker/frontends/ contains Python, Java, JavaScript/TypeScript, Go and shared C/C++ parsers; rustmaker/__init__.py routes."
+    },
+    {
+      "id": "ir",
+      "type": "backend",
+      "label": "Typed IR",
+      "sublabel": "Common program shape",
+      "explanation": "rustmaker/ir.py encodes supported types, expressions and statements with language-specific operations."
+    },
+    {
+      "id": "emit",
+      "type": "backend",
+      "label": "Rust emitter",
+      "sublabel": "Source generation",
+      "explanation": "rustmaker/backends/rust.py emits Rust from IR without invoking source frontends."
+    },
+    {
+      "id": "report",
+      "type": "backend",
+      "label": "Migration diagnostics",
+      "sublabel": "Unsupported features",
+      "explanation": "rustmaker/migration.py, diagnostics.py and rewrite_scan.py report blockers; support is not exhaustive."
+    },
+    {
+      "id": "draft",
+      "type": "external",
+      "label": "Optional local draft",
+      "sublabel": "Unverified",
+      "explanation": "rustmaker/ollama.py supports bounded opt-in local draft generation; not a verified translation."
+    },
+    {
+      "id": "output",
+      "type": "database",
+      "label": "Rust file or stdout",
+      "sublabel": "Review generated code",
+      "explanation": "rust_everything.py writes new files or stdout, without executing submitted source."
+    }
+  ],
+  "connections": [
+    {
+      "id": "edge0",
+      "from": "ui",
+      "to": "front",
+      "label": "Parse input",
+      "variant": "emphasis"
+    },
+    {
+      "id": "edge1",
+      "from": "front",
+      "to": "ir",
+      "label": "Lower typed code"
+    },
+    {
+      "id": "edge2",
+      "from": "ir",
+      "to": "emit",
+      "label": "Emit Rust"
+    },
+    {
+      "id": "edge3",
+      "from": "emit",
+      "to": "output",
+      "label": "Generated text"
+    },
+    {
+      "id": "edge4",
+      "from": "front",
+      "to": "report",
+      "label": "Report blockers"
+    },
+    {
+      "id": "edge5",
+      "from": "ui",
+      "to": "draft",
+      "label": "Opt-in fallback"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope and limitations",
+      "items": [
+        "Deterministic translation targets supported subsets rather than arbitrary projects.",
+        "Compilation and behavior checks are separate; model drafts are unverified."
+      ]
+    }
+  ]
+}
